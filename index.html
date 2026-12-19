@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Akshar Reading Programme – Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f1f7f4;--card:#fff;--tx:#1f2a2e;--mu:#5d6b70;--bd:#e3ded4;--ac:#1d6b5f;--ac2:#b9d3cd;--warn:#8a4b00;--warnbg:#fff3e0;--bad:#a3201a;--badbg:#fdecea;--am:#f4b942;--co:#e76f51;--bl:#3d7ea6;--dot:#d3e5dd;--h1:#cdece4;--h2:#fff3d1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191b;--card:#1e2528;--tx:#e8eeee;--mu:#9fb0b3;--bd:#2d383b;--ac:#5fc2b0;--ac2:#2f504a;--warn:#f0a85a;--warnbg:#3a2a12;--bad:#f2a09a;--badbg:#3b1c1a;--am:#d9a03a;--co:#f08a6e;--bl:#6fb3dd;--dot:#232d31;--h1:#15332f;--h2:#2a3a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191b;--card:#1e2528;--tx:#e8eeee;--mu:#9fb0b3;--bd:#2d383b;--ac:#5fc2b0;--ac2:#2f504a;--warn:#f0a85a;--warnbg:#3a2a12;--bad:#f2a09a;--badbg:#3b1c1a;--am:#d9a03a;--co:#f08a6e;--bl:#6fb3dd;--dot:#232d31;--h1:#15332f;--h2:#2a3a33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/22px 22px;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:0}h2{font-size:1rem;margin:0 0 8px}
+.sub{color:var(--mu);font-size:.9rem;margin:2px 0 12px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.dq{border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--warnbg);color:var(--warn);border:1px solid var(--warn)}
+.dq b{display:block;margin-bottom:4px}.dq ul{margin:0;padding-left:20px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;min-width:0;box-shadow:0 2px 10px rgba(20,87,77,.08)}
+.big{font-size:2rem;font-weight:700;line-height:1.1}.lbl{color:var(--mu);font-size:.85rem}.note{color:var(--mu);font-size:.8rem;margin-top:6px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mu);font-size:10px}
+.leg{font-size:.8rem;color:var(--mu);display:flex;gap:12px;margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.row{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:8px 0;font-size:.9rem}
+.trk{background:var(--ac2);border-radius:6px;height:14px}.trk div{background:var(--ac);height:100%;border-radius:6px}
+.fl{padding:10px 12px;border-radius:8px;margin:6px 0;font-size:.92rem;border-left:5px solid}
+.fl.bad{background:var(--badbg);color:var(--bad);border-color:var(--bad)}.fl.warn{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.fl b{font-weight:700}.none{color:var(--mu)}
+footer{color:var(--mu);font-size:.8rem;margin:16px 0}
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+header.top div{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top b{margin-right:auto}header.top a{color:var(--ac);text-decoration:none;font-weight:600;font-size:.92rem}
+section{scroll-margin-top:60px;margin-top:20px}
+.btn{font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer;margin:4px 6px 4px 0}
+.btn.o{background:transparent;color:var(--ac)}
+.fi{display:block;margin:10px 0;font-size:.92rem}
+.ok,.er{padding:8px 12px;border-radius:8px;margin-top:8px;font-size:.9rem}.ok{background:var(--ac2);color:var(--tx)}.er{background:var(--badbg);color:var(--bad)}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.85em}
+.ab p,.ab li{font-size:.93rem}
+header.top{background:linear-gradient(90deg,#0f4c43,#2a9d8f);border:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top b{color:#fff;cursor:pointer}
+header.top a{color:#fff;padding:6px 12px;border-radius:999px;font-size:.9rem}
+header.top a:hover,header.top a.act{background:rgba(255,255,255,.24)}
+.view{display:none}.view.on{display:block}
+.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,var(--h1),var(--h2));padding:30px 22px 170px;margin-top:4px}
+.hero h1{font-size:2rem;line-height:1.15;max-width:520px;margin-bottom:10px}.hero p{max-width:520px;margin:0}
+.scene{position:absolute;left:0;bottom:0;width:100%;height:180px}
+.menu{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:16px}
+.menu a{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-top:5px solid var(--ac);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(20,87,77,.08);transition:transform .15s}
+.menu a:hover{transform:translateY(-3px)}.menu a:nth-child(2){border-top-color:var(--am)}.menu a:nth-child(3){border-top-color:var(--co)}
+.menu .e{font-size:2rem;display:block}.menu b{display:block;font-size:1.1rem;margin:4px 0}.menu span{color:var(--mu);font-size:.9rem}
+.band{background:linear-gradient(120deg,#0f4c43,#2a9d8f);color:#fff;border-radius:16px;padding:16px 18px;margin:4px 0 14px}
+.band .sub{color:#d8f0ea;margin-bottom:10px}.band .bar{margin:0}.band label{color:#fff}
+.k{border-top:5px solid var(--ac);position:relative}.k1{border-top-color:var(--bl)}.k2{border-top-color:var(--am)}.k3{border-top-color:var(--co)}
+.ic{position:absolute;right:12px;top:10px;font-size:1.5rem}
+.c h2{border-left:5px solid var(--ac);padding-left:8px}
+.trk{background:var(--bd)}.trk div{background:linear-gradient(90deg,var(--ac),var(--bl))}
+a.btn{display:inline-block;text-decoration:none}
+input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-width:0}
+.srow{display:grid;gap:8px;grid-template-columns:1fr 1fr 2fr 90px auto;align-items:center;margin:8px 0}
+.srow.add{grid-template-columns:1fr 1fr 2fr auto}.srow.past input{opacity:.55}
+.tag{font-size:.8rem;color:var(--mu);text-align:center}
+.menu a:nth-child(4){border-top-color:var(--bl)}
+#sumt{white-space:pre-wrap;font:inherit;font-size:.9rem;background:var(--bg);border-radius:10px;padding:12px;margin:0 0 8px}
+@media(max-width:640px){.srow,.srow.add{grid-template-columns:1fr 1fr}.srow .tp{grid-column:1/-1}}
+@media print{header.top,.band,#dq,#dbody>.grid,#sumc button,#cpm{display:none!important}body{background:#fff;color:#000}.c{box-shadow:none}}
+.dp h3{margin:16px 0 4px;font-size:1rem}.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th{background:var(--ac);color:var(--bg);text-align:left;padding:6px 10px;white-space:nowrap}
+td{padding:6px 10px;border-top:1px solid var(--bd);white-space:nowrap}td.em{color:var(--mu);font-style:italic}
+</style></head><body><header class="top"><div><b onclick="location.hash='home'">📚 Akshar Reading Programme</b><a href="#home" data-v="home">Home</a><a href="#dashboard" data-v="dashboard">Dashboard</a><a href="#schedule" data-v="schedule">Schedule</a><a href="#upload" data-v="upload">Upload data</a><a href="#about" data-v="about">About</a></div></header><main>
+<section id="home" class="view on"><div class="hero"><h1>Know how your programme is doing</h1><p>A simple dashboard for programme managers at Akshar. See what the team did, who it reached and what changed, and where the data has gaps.</p><svg class="scene" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="660" cy="70" r="38" fill="#ffd166"/><path d="M520 60q8-8 16 0q8-8 16 0M560 95q6-6 12 0q6-6 12 0" stroke="#5d6b70" stroke-width="2" fill="none"/><path d="M0 190Q150 110 300 170T600 150T800 180V260H0Z" fill="#9bd5b8"/><path d="M0 225Q200 165 400 215T800 205V260H0Z" fill="#2a9d8f"/><g transform="translate(95,105)"><rect x="-5" y="45" width="10" height="70" fill="#8a5a3c"/><circle cx="0" cy="32" r="36" fill="#1f7a6d"/><circle cx="-24" cy="52" r="22" fill="#27907f"/><circle cx="24" cy="52" r="22" fill="#27907f"/></g><g transform="translate(400,170)"><path d="M-80 0Q-40-16 0 0Q40-16 80 0V52Q40 38 0 52Q-40 38-80 52Z" fill="#fff" stroke="#e76f51" stroke-width="3"/><path d="M0 0V52" stroke="#e76f51" stroke-width="3"/><path d="M-62 14Q-40 8-14 16M-62 28Q-40 22-14 30M14 16Q40 8 62 14M14 30Q40 22 62 28" stroke="#9bb" stroke-width="2" fill="none"/></g><g><circle cx="300" cy="208" r="9" fill="#f4b942"/><path d="M287 238q13-30 26 0z" fill="#e76f51"/><circle cx="520" cy="206" r="9" fill="#e9c4a0"/><path d="M507 238q13-30 26 0z" fill="#3d7ea6"/><circle cx="570" cy="212" r="8" fill="#c68c5f"/><path d="M558 240q12-28 24 0z" fill="#f4b942"/></g></svg></div>
+<div class="menu"><a href="#dashboard" data-v="dashboard"><span class="e">📊</span><b>Programme dashboard</b><span>Sessions, reach, reading progress and what needs attention. Load data first.</span></a><a href="#schedule" data-v="schedule"><span class="e">🗓️</span><b>Upcoming sessions</b><span>Plan and edit the next sessions on the spot.</span></a><a href="#upload" data-v="upload"><span class="e">📂</span><b>Use your own data</b><span>Upload two Excel files, or load the default sample data to explore.</span></a><a href="#about" data-v="about"><span class="e">💡</span><b>About this prototype</b><span>Who it is for and how it avoids overclaiming.</span></a></div></section>
+<section id="dashboard" class="view"><div id="empty" class="c"><h2>No data loaded yet</h2><p>The dashboard has nothing to show until you give it data. Upload your sessions and children Excel files, or load the default sample data to explore how it works.</p><a class="btn" href="#upload">Go to Upload data</a></div><div id="dbody" hidden><div class="band"><h1>Akshar Reading Programme</h1>
+<p class="sub" id="sub">A program dashboard for Program Managers</p>
+<div class="bar"><label for="f"><b>Village:</b></label><select id="f"></select><label for="pf"><b>Period:</b></label><select id="pf"></select></div></div>
+<div id="dq"></div>
+<div class="grid" id="cards"></div>
+<div class="grid g2">
+<div class="c"><h2>Sessions: planned vs held</h2><div id="c1"></div><div class="leg"><span><i style="background:var(--am)"></i>Planned</span><span><i style="background:var(--ac)"></i>Held</span></div><div class="note" id="n1"></div></div>
+<div class="c"><h2>Attendance by village</h2><div id="c2"></div><div class="note">Share of recent sessions each child attended.</div></div>
+</div>
+<div class="grid g2">
+<div class="c"><h2>Reading levels: baseline vs latest</h2><div id="c3"></div><div class="leg"><span><i style="background:var(--am)"></i>Baseline</span><span><i style="background:var(--ac)"></i>Latest</span></div><div class="note" id="n3"></div></div>
+<div class="c"><h2>Needs attention</h2><div id="att"></div></div>
+</div>
+<div class="c" id="sumc"><h2>One-page summary</h2><pre id="sumt"></pre><button class="btn" id="cp">Copy summary</button><button class="btn o" id="pr">Print</button> <span id="cpm" class="note" role="status"></span></div></div></section>
+<section id="schedule" class="c view"><h2>Upcoming sessions</h2>
+<p class="note" style="font-size:.9rem">A simple planning list. Add, edit or delete sessions right here. It is saved in this browser only and is separate from the dashboard.</p>
+<div class="srow add"><input id="sv" list="vl" placeholder="Village" aria-label="Village"><datalist id="vl"></datalist><input id="sd" type="date" aria-label="Date"><input id="st" placeholder="Topic or activity" aria-label="Topic"><button class="btn" id="sa">Add session</button></div>
+<div id="sm" class="note" role="status"></div>
+<div id="sl"></div>
+<button class="btn o" id="sp">Remove past sessions</button> <span id="sc" class="note"></span></section>
+<section id="upload" class="c view"><h2>Use your own data</h2>
+<p class="note" style="font-size:.9rem">Upload two Excel files and the dashboard recalculates. Files are read in your browser and never sent anywhere. Please use anonymous child IDs, not real names or personal details.</p>
+<label class="fi">Sessions file <input type="file" id="fs" accept=".xlsx,.xls"></label>
+<label class="fi">Children file <input type="file" id="fk" accept=".xlsx,.xls"></label>
+<button class="btn" id="go">Load my data</button><button class="btn o" id="tpl">Download Excel templates</button><button class="btn o" id="vd">View default data files</button><button class="btn o" id="rs">Upload default sample data</button>
+<p class="note">Don’t have your own files yet? Choose <b>Upload default sample data</b> to see how the dashboard works with made-up numbers.</p>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="dp" class="dp" hidden></div>
+</section>
+<section id="about" class="c ab view"><h2>About this prototype</h2>
+<p><b>What is the Akshar Reading Programme?</b> Akshar (Hindi for “letter”) is an after-school reading programme for children in the primary grades in rural villages. Trained field workers and volunteers run small-group sessions at a village centre about twice a week, using read-aloud stories, phonics games and simple practice. The aim is that every child can read a short story with understanding.</p>
+<ul><li><b>How progress is measured:</b> each child is assessed at the start (baseline) and again later on a five-step reading ladder: Beginner, Letter, Word, Paragraph, Story.</li><li><b>Who does what:</b> field workers run sessions and record attendance and assessments. The programme manager reviews progress across villages and decides where to give more support.</li><li><b>Why a dashboard:</b> progress often reaches the team only in an annual report. This tool lets them check it at any time and see where the data has gaps.</li></ul>
+<p><b>Who this dashboard is for:</b> programme managers who are not technical and may only have 15 minutes before a team meeting. They should see what the team did, who it reached and what changed, in plain language.</p>
+<ul><li><b>Activity:</b> sessions planned vs held, by month.</li><li><b>Reach:</b> children enrolled and attendance by village.</li><li><b>Change:</b> reading levels at baseline vs latest for the same children.</li><li><b>Needs attention:</b> gaps and risks found automatically.</li></ul>
+<p><b>How it stays honest:</b> missing data is shown, never turned into zeros. Small samples are flagged. It shows progress, not proof that the programme caused it.</p>
+<p><b>How it was made:</b> built with help from an AI assistant. The sample NGO and every number are invented, and no real people are included. The page runs entirely in your browser and stores nothing.</p></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),sum=a=>a.reduce((x,y)=>x+y,0);
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+let V=[],M=[],sess=[],kids=[],LOADED=false,SRC="";const LV=["Beginner","Letter","Word","Paragraph","Story"];
+const size={Rampur:20,Chandpur:16,Devgaon:15,Sundarpur:7},att={Rampur:.85,Chandpur:.72,Devgaon:.62,Sundarpur:.8};
+function gen(){s=11;V=["Rampur","Chandpur","Devgaon","Sundarpur"];M=["Jul","Aug","Sep","Oct","Nov","Dec"];sess=[];V.forEach(v=>M.forEach((m,i)=>{const pl=i==5?5:8;let h=null;if(!(v=="Devgaon"&&i==5))h=Math.max(2,pl-Math.floor(rnd()*(v=="Devgaon"?4:3)));sess.push({v,m,pl,h})}));
+kids=[];let n=1;V.forEach(v=>{for(let i=0;i<size[v];i++){const b=Math.floor(rnd()*3),miss=rnd()<(v=="Devgaon"?.33:.07),up=rnd()<(v=="Chandpur"?.45:.7)?(rnd()<.25?2:1):0,a=[];for(let j=0;j<8;j++)a.push(rnd()<att[v]?1:0);if(rnd()<.12)a.splice(5,3,0,0,0);kids.push({id:"C-"+String(n++).padStart(3,"0"),v,b,l:miss?null:Math.min(4,b+up),a})}});}
+const streak=k=>{let c=0;for(let i=k.a.length-1;i>=0&&!k.a[i];i--)c++;return c};
+function grp(L,A,B){const w=360,h=140,p=4,mx=Math.max(1,...A,...B),bw=(w-p)/L.length;let o=`<svg viewBox="0 0 ${w} ${h+34}" role="img" aria-label="Grouped bar chart">`;
+L.forEach((l,i)=>{const x=p+i*bw,t=bw*.36,ha=A[i]/mx*h,hb=B[i]/mx*h;
+o+=`<rect x="${x+bw*.08}" y="${h+16-ha}" width="${t}" height="${ha}" rx="2" fill="var(--am)"/><rect x="${x+bw*.08+t+2}" y="${h+16-hb}" width="${t}" height="${hb}" rx="2" fill="var(--ac)"/>`+
+`<text x="${x+bw*.08+t/2}" y="${h+12-ha}" text-anchor="middle">${A[i]}</text><text x="${x+bw*.08+t*1.5+2}" y="${h+12-hb}" text-anchor="middle">${B[i]}</text><text x="${x+bw/2}" y="${h+30}" text-anchor="middle">${l}</text>`});
+return o+"</svg>"}
+function R(){$("empty").hidden=LOADED;$("dbody").hidden=!LOADED;if(!LOADED)return;
+const f=$("f").value,vs=f=="All"?V:[f],K=kids.filter(k=>vs.includes(k.v)),pv=$("pf").value||"all",MM=pv=="all"?M:M.slice(-(+pv)),S=sess.filter(x=>vs.includes(x.v)&&MM.includes(x.m)),rec=S.filter(x=>x.h!==null),gaps=S.filter(x=>x.h===null);
+const held=sum(rec.map(x=>x.h)),plan=sum(rec.map(x=>x.pl)),tot=sum(K.map(k=>k.a.length)),ar=tot?Math.round(100*sum(K.map(k=>sum(k.a)))/tot):null;
+const AS=K.filter(k=>k.l!==null),mv=AS.filter(k=>k.l>k.b).length,miss=K.length-AS.length;
+const small=vs.filter(v=>kids.filter(k=>k.v==v&&k.l!==null).length<10);
+// data quality banner
+let q=[];
+q.push(miss?`Reading level not re-assessed for <b>${miss} of ${K.length}</b> children (${Math.round(100*miss/K.length)}%). They are left out of reading results.`:"Every child has a latest reading assessment.");
+gaps.forEach(g=>q.push(`<b>${g.v}</b> has no session record for ${g.m}. Session totals leave it out for that month.`));
+small.forEach(v=>q.push(`Only ${kids.filter(k=>k.v==v&&k.l!==null).length} children assessed in <b>${v}</b>. Treat its reading results with caution.`));
+if(pv!="all")q.push("The period filter changes session numbers only. Attendance and reading levels are not dated in the data, so they always include everything.");
+$("dq").innerHTML=`<div class="dq"><b>What we don’t know</b><ul>${q.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+// cards
+const IC=["📅","🧒","✅","📈"];let ci=0;const card=(b,l,nt)=>{const i=ci++;return `<div class="c k k${i}"><span class="ic">${IC[i]}</span><div class="big">${b}</div><div class="lbl">${l}</div><div class="note">${nt}</div></div>`};
+$("cards").innerHTML=card(held,"Sessions held",`${plan?Math.round(100*held/plan):0}% of ${plan} planned (months with records)`)+card(K.length,"Children enrolled",`in ${vs.length} village${vs.length>1?"s":""}`)+card(ar===null?"No data":ar+"%","Average attendance",ar===null?"no attendance logged":"recent sessions logged")+
+card(AS.length?Math.round(100*mv/AS.length)+"%":"No data","Moved up a reading level",AS.length?`${mv} of ${AS.length} assessed children · ${miss} not assessed`:"No assessments yet");
+// chart 1
+const P=[],H=[],lab=[];MM.forEach(m=>{const d=S.filter(x=>x.m==m),r=d.filter(x=>x.h!==null);P.push(sum(r.map(x=>x.pl)));H.push(sum(r.map(x=>x.h)));lab.push(m+(r.length<d.length?"*":""))});
+$("c1").innerHTML=grp(lab,P,H);
+$("n1").textContent=gaps.length?"* A month marked with a star has at least one village with no record, so it is left out of that month’s totals. The latest month may be part-way through.":"The latest month may be part-way through.";
+// chart 2
+$("c2").innerHTML=vs.map(v=>{const k=kids.filter(x=>x.v==v),t=sum(k.map(x=>x.a.length)),r=t?Math.round(100*sum(k.map(x=>sum(x.a)))/t):null;return`<div class="row"><span>${v}</span><div class="trk"><div style="width:${r||0}%"></div></div><span>${r===null?"No data":r+"%"} <small>(n=${k.length})</small></span></div>`}).join("");
+// chart 3
+const A=LV.map((_,i)=>AS.filter(k=>k.b==i).length),B=LV.map((_,i)=>AS.filter(k=>k.l==i).length);
+$("c3").innerHTML=AS.length?grp(LV,A,B):'<p class="none">No assessments yet for this selection.</p>';
+$("n3").textContent=AS.length?`Counts of ${AS.length} assessed children. Compares the same children at baseline and latest.`:"";
+// attention
+const F=[];
+vs.forEach(v=>{const d=S.filter(x=>x.v==v),last=d[d.length-1];if(last.h===null)F.push(["bad",`<b>${v}:</b> no session records for ${last.m}. We can’t tell whether sessions ran.`]);
+const r=d.filter(x=>x.h!==null).slice(-1)[0];if(r&&r.h/r.pl<.75)F.push(["warn",`<b>${v}:</b> only ${r.h} of ${r.pl} planned sessions held in ${r.m} (${Math.round(100*r.h/r.pl)}%).`])});
+const st=K.filter(k=>streak(k)>=3);if(st.length)F.push(["warn",`<b>${st.length} children</b> missed the last 3 or more sessions in a row: ${st.slice(0,8).map(k=>k.id+" ("+k.v+")").join(", ")}${st.length>8?" and more":""}.`]);
+const sk=AS.filter(k=>k.l==k.b);if(sk.length)F.push(["warn",`<b>${sk.length} assessed children</b> are at the same reading level as at baseline. Worth a conversation with their field worker.`]);
+$("att").innerHTML=F.length?F.map(x=>`<div class="fl ${x[0]}">${x[1]}</div>`).join(""):'<p class="none">Nothing flagged for this selection.</p>';
+const tx=h=>h.replace(/<[^>]+>/g,""),per=pv=="all"?"All months":pv=="1"?"Latest month ("+MM[0]+")":"Last "+pv+" months ("+MM[0]+" to "+MM[MM.length-1]+")";
+$("sumt").textContent=["Akshar Reading Programme: summary","Village: "+(f=="All"?"All villages":f)+" | Period (sessions only): "+per,"",
+"Activity: "+held+" sessions held of "+plan+" planned ("+(plan?Math.round(100*held/plan):0)+"%), months with records only.",
+"Reach: "+K.length+" children enrolled; average attendance "+(ar===null?"no data":ar+"%")+".",
+"Change: "+(AS.length?Math.round(100*mv/AS.length)+"% ("+mv+" of "+AS.length+" assessed) moved up at least one reading level; "+miss+" not assessed.":"no reading assessments yet."),"",
+"What we don't know:",...q.map(x=>"- "+tx(x)),"",
+"Needs attention:",...(F.length?F.map(x=>"- "+tx(x[1])):["- Nothing flagged."]),"",
+"This shows progress, not proof that the programme caused it."].join("\n")}
+function ea(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fp(){const o=[["all","All months"]];if(M.length>3)o.push(["3","Last 3 months ("+M.slice(-3)[0]+" to "+M[M.length-1]+")"]);if(M.length>1)o.push(["1","Latest month ("+M[M.length-1]+")"]);$("pf").innerHTML=o.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join("");$("vl").innerHTML=V.map(v=>`<option value="${ea(v)}">`).join("")}
+function fill(){fp();$("f").innerHTML=["All",...V].map(v=>`<option value="${v}">${v=="All"?"All villages":v}</option>`).join("")}
+fill();$("f").onchange=R;$("pf").onchange=R;R();
+const msg=(x,e)=>$("msg").innerHTML=`<div class="${e?"er":"ok"}">${x}</div>`,esc=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])),SUB=$("sub").textContent;
+function tab(t,need){const wb=XLSX.read(t,{type:"array"}),r=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""}).map(l=>l.map(c=>String(c).trim())).filter(l=>l.some(c=>c));if(r.length<2)throw Error("The file has no data rows.");const h=r[0].map(x=>x.toLowerCase().replace(/\s+/g,"_")),m=need.filter(c=>!h.includes(c));if(m.length)throw Error("Missing column(s): "+m.join(", ")+".");return r.slice(1).map((x,i)=>{const o={_r:i+2};h.forEach((c,j)=>o[c]=x[j]||"");return o})}
+const lv=(x,r)=>{if(x==="")return null;const i=/^\d$/.test(x)?+x:LV.findIndex(l=>l.toLowerCase()==x.toLowerCase());if(i<0||i>4)throw Error(`Row ${r}: unknown reading level “${x}”. Use Beginner, Letter, Word, Paragraph or Story.`);return i};
+const num=(x,r,c)=>{if(!/^\d+$/.test(x))throw Error(`Row ${r}: ${c} must be a whole number.`);return +x};
+async function load(){const fa=$("fs").files[0],fb=$("fk").files[0];if(!fa||!fb)return msg("Please choose both files first.",1);if(typeof XLSX=="undefined")return msg("The Excel reader could not load. Check your internet connection and refresh the page.",1);
+try{const S=tab(await fa.arrayBuffer(),["village","month","planned","held"]).map(o=>({v:o.village,m:o.month,pl:num(o.planned,o._r,"planned"),h:o.held===""?null:num(o.held,o._r,"held")}));
+const K=tab(await fb.arrayBuffer(),["child_id","village","baseline_level","latest_level","recent_attendance"]).map(o=>{const bl=lv(o.baseline_level,o._r);if(bl===null)throw Error(`Row ${o._r}: baseline_level is required.`);const at=o.recent_attendance.replace(/[\s,\-]/g,"");if(/[^01]/.test(at))throw Error(`Row ${o._r}: recent_attendance should only contain 1s and 0s.`);return{id:o.child_id,v:o.village,b:bl,l:lv(o.latest_level,o._r),a:at?at.split("").map(Number):[]}});
+V=[...new Set([...S.map(x=>x.v),...K.map(x=>x.v)])];M=[...new Set(S.map(x=>x.m))];
+sess=[];V.forEach(v=>M.forEach(m=>sess.push(S.find(y=>y.v==v&&y.m==m)||{v,m,pl:0,h:null})));kids=K;
+LOADED=true;SRC="Uploaded data";fill();R();
+msg(`Loaded ${S.length} session rows and ${K.length} children across ${V.length} village(s).`);location.hash="dashboard"}
+catch(e){msg(esc(e.message),1)}}
+$("go").onclick=load;
+$("rs").onclick=()=>{gen();LOADED=true;SRC="Sample data (made up)";fill();$("fs").value="";$("fk").value="";R();msg("Sample data loaded.");location.hash="dashboard"};
+$("tpl").onclick=()=>{if(typeof XLSX=="undefined")return msg("The Excel reader could not load. Check your internet connection and refresh the page.",1);[["sessions_template.xlsx",[["village","month","planned","held"],["Rampur","Jul",8,7],["Rampur","Aug",8,""]]],["children_template.xlsx",[["child_id","village","baseline_level","latest_level","recent_attendance"],["C-001","Rampur","Beginner","Word","11011101"],["C-002","Rampur","Letter","","10100000"]]]].forEach(([n,d])=>{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet(d),"Sheet1");XLSX.writeFile(w,n)})};
+function defData(){const sv=[V,M,sess,kids];gen();const r={S:sess,K:kids};[V,M,sess,kids]=sv;return r}
+function dr(){const d=defData();return{s:[["village","month","planned","held"],...d.S.map(x=>[x.v,x.m,x.pl,x.h===null?"":x.h])],k:[["child_id","village","baseline_level","latest_level","recent_attendance"],...d.K.map(x=>[x.id,x.v,LV[x.b],x.l===null?"":LV[x.l],x.a.join("")])]}}
+function tb(a,title,cap,key){const body=a.slice(1),pick=[...body.slice(0,6),...body.slice(6).filter(r=>r.includes("")).slice(0,2)];return `<h3>${title}</h3><p class="note">${cap}</p><div class="tw"><table><thead><tr>${a[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${pick.map(r=>`<tr>${r.map(c=>c===""?'<td class="em">empty</td>':`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Showing ${pick.length} of ${body.length} rows, including examples of empty cells.</p><button class="btn o" data-dl="${key}">Download this file (.xlsx)</button>`}
+$("vd").onclick=()=>{const q=$("dp");if(q.hidden){if(!q.innerHTML){const r=dr();q.innerHTML=tb(r.s,"Sessions file","One row per village per month. An empty “held” means no record for that month.","s")+tb(r.k,"Children file","One row per child. An empty “latest_level” means the child was not re-assessed.","k")}q.hidden=false;$("vd").textContent="Hide default data files"}else{q.hidden=true;$("vd").textContent="View default data files"}};
+$("dp").onclick=e=>{const k=e.target.dataset.dl;if(!k)return;if(typeof XLSX=="undefined")return msg("The Excel reader could not load. Check your internet connection and refresh the page.",1);const r=dr(),w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet(r[k]),"Sheet1");XLSX.writeFile(w,k=="s"?"default_sessions.xlsx":"default_children.xlsx")};
+$("pr").onclick=()=>window.print();
+$("cp").onclick=()=>{const x=$("sumt").textContent,ok=()=>$("cpm").textContent="Copied. You can paste it into WhatsApp or an email.",fb=()=>{const a=document.createElement("textarea");a.value=x;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){$("cpm").textContent="Could not copy. Please select the text and copy it."}a.remove()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(x).then(ok,fb):fb()};
+const SK="akshar_schedule";let SCH=[];try{SCH=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){SCH=[]}
+const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(SCH))}catch(e){}},t0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+function sr(){SCH.sort((a,b)=>(a.d||"9999").localeCompare(b.d||"9999"));const z=t0();let up=0,pa=0;
+$("sl").innerHTML=SCH.length?SCH.map((x,i)=>{let tg="No date",c="";if(x.d){const n=Math.round((new Date(x.d+"T00:00:00")-z)/864e5);if(n<0){tg="Past";c=" past";pa++}else{up++;tg=n==0?"Today":n==1?"Tomorrow":"In "+n+" days"}}
+return `<div class="srow${c}"><input data-i="${i}" data-k="v" value="${ea(x.v)}" list="vl" aria-label="Village"><input type="date" data-i="${i}" data-k="d" value="${ea(x.d)}" aria-label="Date"><input class="tp" data-i="${i}" data-k="t" value="${ea(x.t)}" aria-label="Topic"><span class="tag">${tg}</span><button class="btn o" data-del="${i}">Delete</button></div>`}).join(""):'<p class="none">No sessions scheduled yet. Add the first one above.</p>';
+$("sc").textContent=SCH.length?up+" upcoming, "+pa+" past":""}
+$("sa").onclick=()=>{const v=$("sv").value.trim(),d=$("sd").value,x=$("st").value.trim();if(!v||!d||!x)return $("sm").textContent="Please fill in village, date and topic.";$("sm").textContent="";SCH.push({v,d,t:x});$("sv").value="";$("sd").value="";$("st").value="";sv();sr()};
+$("sl").onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;SCH[i][e.target.dataset.k]=e.target.value.trim();sv();sr()};
+$("sl").onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;SCH.splice(+i,1);sv();sr()};
+$("sp").onclick=()=>{const z=t0();SCH=SCH.filter(x=>!x.d||new Date(x.d+"T00:00:00")>=z);sv();sr()};
+sr();
+const VW=["home","dashboard","schedule","upload","about"];
+function go(v){if(!VW.includes(v))v="home";VW.forEach(x=>$(x).classList.toggle("on",x==v));document.querySelectorAll("[data-v]").forEach(a=>a.classList.toggle("act",a.dataset.v==v));window.scrollTo(0,0)}
+addEventListener("hashchange",()=>go(location.hash.slice(1)));go(location.hash.slice(1));
+</script></body></html>
